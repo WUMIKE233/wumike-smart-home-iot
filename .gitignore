@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local databases and platform data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and local-only configuration
+.env
+.env.*
+!.env.example
+homehub_bridge.py
+
+# Packaged artifacts
+*.zip
+project.zip
+assets*.zip
+
+# Local media. Place your own file at assets/bgm-night.mp3 when deploying.
+*.mp3
+assets/bgm-night.mp3
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
