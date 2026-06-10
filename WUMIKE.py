@@ -306,6 +306,35 @@ def info() -> dict:
     }
 
 
+@router.get("/health")
+def health() -> dict:
+    with closing(get_db()) as conn:
+        telemetry_rows = conn.execute("SELECT COUNT(*) AS count FROM mqtt_log").fetchone()
+        pending_rows = conn.execute(
+            "SELECT COUNT(*) AS count FROM control_commands WHERE status = 'pending'"
+        ).fetchone()
+        device_rows = conn.execute("SELECT COUNT(*) AS count FROM device_state").fetchone()
+        latest_row = conn.execute(
+            "SELECT timestamp FROM mqtt_log ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+        return {
+            "status": "ok",
+            "time": now_iso(),
+            "database": {
+                "engine": "sqlite",
+                "file": os.path.basename(DB_PATH),
+                "telemetry_rows": telemetry_rows["count"],
+                "pending_commands": pending_rows["count"],
+                "device_state_rows": device_rows["count"],
+                "latest_telemetry_at": latest_row["timestamp"] if latest_row else "",
+            },
+            "supported": {
+                "sensors": sorted(SUPPORTED_SENSORS.keys()),
+                "devices": sorted(SUPPORTED_DEVICES.keys()),
+            },
+        }
+
+
 @router.get("/controls/status")
 def controls_status() -> dict:
     with closing(get_db()) as conn:
