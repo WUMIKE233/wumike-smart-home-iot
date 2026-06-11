@@ -20,6 +20,14 @@
 
 前端默认进入 MQTT 实时模式，通过 `/latest`、`/history` 和 `/ws/mqtt/WUMIKE` 接入真实数据。用户也可以在系统状态面板手动切换到演示模式；演示数据只在浏览器本地生成，不会写入 SQLite。
 
+首页采用受控全屏分屏滚动体验，支持滚轮、触控滑动、键盘方向键、模块导航和 URL hash 定位；每个模块以一屏展示，页面切换使用深色科技风 slide/fade 转场。
+
+页面内置 `#technical-report` 详细技术报告视图，覆盖项目背景、硬件接入方案、传感器原理、软件架构、接口契约、测试记录和开发过程，可直接使用页面中的“打印报告”按钮打印归档。
+
+项目展示页嵌入了 `assets/mqtt-demo.mp4`，用于展示 MQTT 终端发布数据与前端实时更新的完整演示过程。
+
+仪表盘新增 3D / 伪 3D 房间预览模块：主灯、空气循环风扇和智能加湿器会跟随设备 `actual_state` 展示灯光、扇叶旋转和雾化效果；真实模式下未收到设备回执前只显示待执行提示，不会把前端假装成已成功。
+
 ### 2. 目录结构
 
 ```text
@@ -28,7 +36,13 @@ WUMIKE-project/
 ├── assets/
 │   ├── style.css
 │   ├── app.js
-│   └── rhodes-logo.png
+│   ├── pet.js
+│   ├── mqtt-demo.mp4
+│   ├── mqtt-demo-poster.jpg
+│   ├── rhodes-logo.png
+│   └── pet/
+│       ├── pet.json
+│       └── spritesheet.webp
 ├── WUMIKE.py
 ├── README.md
 ├── .env.example
@@ -38,6 +52,7 @@ WUMIKE-project/
 ### 3. 平台路径
 
 - 项目公开页：`/project/WUMIKE`
+- 详细技术报告：`/project/WUMIKE#technical-report`
 - 子应用路径：`/api/student/WUMIKE`
 - MQTT 实时推送：`/ws/mqtt/WUMIKE`
 - BUG 反馈：<https://github.com/WUMIKE233/wumike-smart-home-iot/issues/new>
@@ -193,6 +208,7 @@ zip -r project.zip index.html assets/ WUMIKE.py README.md
 - BUG 反馈：<https://github.com/WUMIKE233/wumike-smart-home-iot/issues/new>
 - 真实 MQTT 密码、`.env`、数据库、压缩包和本地音频文件不会提交到 GitHub。
 - 如果需要 BGM，请自行准备音频文件并放到 `assets/bgm-night.mp3`。
+- 自定义 Codex 桌宠资源位于 `assets/pet.js` 和 `assets/pet/`。
 - 本项目使用 MIT License 开源。
 
 ---
@@ -217,6 +233,14 @@ It also supports a real control workflow for three devices:
 
 The frontend starts in MQTT live mode by default and reads real data from `/latest`, `/history`, and `/ws/mqtt/WUMIKE`. Users can manually switch to demo mode from the runtime status panel; demo data is generated only in the browser and is never written to SQLite.
 
+The homepage uses a controlled full-screen section pager. It supports wheel input, touch swipes, keyboard navigation, module navigation, and URL hash deep links. Each module occupies one viewport with a dark sci-fi slide/fade transition.
+
+The page includes a detailed `#technical-report` view covering project background, hardware integration, sensor principles, software architecture, API contracts, test records, and development history. It can be printed directly from the built-in report toolbar.
+
+The showcase page embeds `assets/mqtt-demo.mp4`, which demonstrates MQTT terminal publishing and frontend live updates in one recording.
+
+The dashboard also includes a 3D / pseudo-3D room preview module. The lamp, circulation fan, and humidifier react to each device `actual_state` with lighting, blade rotation, and mist effects. In live mode, pending commands only show a waiting state until the device acknowledgement arrives.
+
 ### 2. Project Structure
 
 ```text
@@ -225,7 +249,13 @@ WUMIKE-project/
 ├── assets/
 │   ├── style.css
 │   ├── app.js
-│   └── rhodes-logo.png
+│   ├── pet.js
+│   ├── mqtt-demo.mp4
+│   ├── mqtt-demo-poster.jpg
+│   ├── rhodes-logo.png
+│   └── pet/
+│       ├── pet.json
+│       └── spritesheet.webp
 ├── WUMIKE.py
 ├── README.md
 ├── .env.example
@@ -235,6 +265,7 @@ WUMIKE-project/
 ### 3. Platform Paths
 
 - Public page: `/project/WUMIKE`
+- Detailed technical report: `/project/WUMIKE#technical-report`
 - Student API base: `/api/student/WUMIKE`
 - MQTT WebSocket stream: `/ws/mqtt/WUMIKE`
 - Bug reports: <https://github.com/WUMIKE233/wumike-smart-home-iot/issues/new>
@@ -378,4 +409,5 @@ After uploading the ZIP to the platform, open `/project/WUMIKE`.
 - Bug reports: <https://github.com/WUMIKE233/wumike-smart-home-iot/issues/new>
 - Real MQTT passwords, `.env` files, local databases, ZIP packages, and local audio files are not committed to GitHub.
 - To enable BGM in your own deployment, place your own audio file at `assets/bgm-night.mp3`.
+- The custom Codex desktop pet lives in `assets/pet.js` and `assets/pet/`.
 - This project is released under the MIT License.
