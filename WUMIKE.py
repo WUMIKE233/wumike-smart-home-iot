@@ -317,9 +317,32 @@ def health() -> dict:
         latest_row = conn.execute(
             "SELECT timestamp FROM mqtt_log ORDER BY id DESC LIMIT 1"
         ).fetchone()
+        checks = [
+            {
+                "name": "database",
+                "status": "ok",
+                "message": "SQLite database is reachable",
+            },
+            {
+                "name": "telemetry",
+                "status": "ok" if telemetry_rows["count"] else "warn",
+                "message": "latest telemetry exists" if telemetry_rows["count"] else "no telemetry has been recorded yet",
+            },
+            {
+                "name": "control_queue",
+                "status": "warn" if pending_rows["count"] else "ok",
+                "message": f"{pending_rows['count']} pending command(s)",
+            },
+            {
+                "name": "device_state",
+                "status": "ok" if device_rows["count"] >= len(SUPPORTED_DEVICES) else "warn",
+                "message": f"{device_rows['count']} device state row(s)",
+            },
+        ]
         return {
-            "status": "ok",
+            "status": "ok" if all(check["status"] == "ok" for check in checks) else "degraded",
             "time": now_iso(),
+            "checks": checks,
             "database": {
                 "engine": "sqlite",
                 "file": os.path.basename(DB_PATH),

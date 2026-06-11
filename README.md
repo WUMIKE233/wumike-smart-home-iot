@@ -55,7 +55,7 @@ WUMIKE-project/
 - `GET /api/student/WUMIKE/info`
   - 返回项目元信息、支持的传感器和设备列表
 - `GET /api/student/WUMIKE/health`
-  - 返回数据库、传感器和设备配置健康状态
+  - 返回数据库、传感器、设备配置和 `checks` 健康状态数组
 
 #### 控制链路
 
@@ -250,6 +250,7 @@ WUMIKE-project/
 - `GET /api/student/WUMIKE/history?limit=50&sensor_type=temperature`
 - `GET /api/student/WUMIKE/info`
 - `GET /api/student/WUMIKE/health`
+  - Includes database, sensor, device configuration, and `checks` health status entries
 
 #### Control Flow
 
