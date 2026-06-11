@@ -6,14 +6,141 @@
   <title>WUMIKE 智能家居环境与联动控制平台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="assets/style.css?v=20260603-open">
+  <link rel="stylesheet" href="assets/style.css?v=20260611-alpha-logo-particles">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <canvas id="particle-field" aria-hidden="true"></canvas>
-  <div class="shell">
+
+  <div class="landing-bg-grid" aria-hidden="true"></div>
+  <div class="landing-glow landing-glow-one" aria-hidden="true"></div>
+  <div class="landing-glow landing-glow-two" aria-hidden="true"></div>
+
+  <nav class="showcase-nav" aria-label="项目展示导航">
+    <a class="showcase-brand" href="#cover">
+      <span class="showcase-logo"><i class="fas fa-house-signal"></i></span>
+      <span>WUMIKE HOMEOS</span>
+    </a>
+    <div class="showcase-links">
+      <a href="#product">亮点</a>
+      <a href="#architecture">架构</a>
+      <a href="#dashboard">仪表盘</a>
+      <a href="#room-preview-section">房间/设备</a>
+      <a href="#mqtt-demo-section">演示</a>
+      <a href="#technical-report">报告</a>
+    </div>
+    <span class="showcase-status"><i></i> MQTT READY</span>
+  </nav>
+
+  <section class="landing-cover" id="cover">
+    <div class="cover-copy">
+      <span class="cover-kicker">SMART HOME IOT CONTROL SYSTEM</span>
+      <h1>
+        让居家环境
+        <span>像系统一样被感知</span>
+      </h1>
+      <p>
+        WUMIKE 智能家居环境与联动控制平台，将温度、湿度、光照、空气质量和设备执行状态
+        汇入同一个实时界面，并通过 MQTT、WebSocket、HTTP 命令队列组成完整控制闭环。
+      </p>
+      <div class="cover-stats showcase-reveal">
+        <div>
+          <strong class="count-up" data-count-target="4">0</strong>
+          <span>环境传感器</span>
+        </div>
+        <div>
+          <strong class="count-up" data-count-target="3">0</strong>
+          <span>联动设备</span>
+        </div>
+        <div>
+          <strong class="count-up" data-count-target="10">0</strong>
+          <span>分钟滚动窗口</span>
+        </div>
+      </div>
+      <div class="cover-actions">
+        <a class="landing-btn primary" href="#dashboard"><i class="fas fa-gauge-high"></i>进入实时仪表盘</a>
+        <a class="landing-btn ghost" href="#technical-report"><i class="fas fa-file-lines"></i>查看课程报告</a>
+      </div>
+    </div>
+    <div class="cover-visual" aria-label="智能家居 IoT 方块粒子自动动画">
+      <div id="hero-recursive-animation" class="recursive-hero-animation" role="img" aria-label="由陶土色方块组成的智能家居 IoT 动画">
+        <div class="recursive-hero-grid" aria-hidden="true"></div>
+        <div class="recursive-hero-layer recursive-hero-sparks" aria-hidden="true"></div>
+        <div class="recursive-hero-layer recursive-hero-tiles" aria-hidden="true"></div>
+        <div class="recursive-hero-caption" aria-hidden="true">
+          <span>Smart Home IoT</span>
+          <strong>sensing control loop</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-section" id="product">
+    <div class="landing-section-head showcase-reveal">
+      <span>PRODUCT HIGHLIGHTS</span>
+      <h2>不是静态网页，是一套可演示的家居 IoT 控制台</h2>
+      <p>展示页参考产品落地页叙事：先解释价值，再展示实时数据、控制闭环和课程报告证据。</p>
+    </div>
+    <div class="landing-card-grid">
+      <article class="landing-card showcase-reveal">
+        <i class="fas fa-satellite-dish"></i>
+        <h3>真实数据优先</h3>
+        <p>默认使用平台 MQTT 入库、API 轮询与 WebSocket 推送；没有真实数据时保持等待，不再伪装在线。</p>
+      </article>
+      <article class="landing-card showcase-reveal">
+        <i class="fas fa-chart-line"></i>
+        <h3>趋势图防失真</h3>
+        <p>最近 10 分钟滚动窗口和断点逻辑，解决旧历史点把时间轴拉长、曲线错位的问题。</p>
+      </article>
+      <article class="landing-card showcase-reveal">
+        <i class="fas fa-toggle-on"></i>
+        <h3>控制闭环可信</h3>
+        <p>设备开关先进入 pending，等待设备轮询和 ack 回执后才标记 executed 或 failed。</p>
+      </article>
+      <article class="landing-card showcase-reveal">
+        <i class="fas fa-flask"></i>
+        <h3>课堂演示模式</h3>
+        <p>演示模式由用户手动切换，本地模拟设备影响数据趋势，适合无硬件时讲解系统逻辑。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="landing-section architecture-landing" id="architecture">
+    <div class="landing-section-head showcase-reveal">
+      <span>SYSTEM PIPELINE</span>
+      <h2>从传感器数据到页面反馈的全链路</h2>
+      <p>一条链路负责遥测入库与实时展示，另一条链路负责设备命令下发与回执确认。</p>
+    </div>
+    <div class="landing-architecture showcase-reveal">
+      <div class="arch-node">
+        <i class="fas fa-microchip"></i>
+        <strong>HomeHub / ESP32</strong>
+        <span>采集温湿度、光照、空气质量</span>
+      </div>
+      <i class="fas fa-arrow-right arch-arrow"></i>
+      <div class="arch-node">
+        <i class="fas fa-tower-broadcast"></i>
+        <strong>MQTT Broker</strong>
+        <span>iot/WUMIKE/homehub/...</span>
+      </div>
+      <i class="fas fa-arrow-right arch-arrow"></i>
+      <div class="arch-node">
+        <i class="fas fa-database"></i>
+        <strong>FastAPI + SQLite</strong>
+        <span>mqtt_log, control_commands, device_state</span>
+      </div>
+      <i class="fas fa-arrow-right arch-arrow"></i>
+      <div class="arch-node">
+        <i class="fas fa-display"></i>
+        <strong>Dashboard</strong>
+        <span>实时卡片、趋势图、控制状态</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="shell" id="dashboard">
     <header class="hero">
       <div class="hero-copy">
         <div class="eyeline">
@@ -29,6 +156,10 @@
           <span class="meta-pill"><i class="fas fa-microchip"></i> WUMIKE</span>
           <span class="meta-pill"><i class="fas fa-wave-square"></i> MQTT Telemetry</span>
           <span class="meta-pill"><i class="fas fa-sliders"></i> HTTP Control</span>
+          <a class="meta-pill report-link" href="#technical-report">
+            <i class="fas fa-file-lines"></i>
+            <span>技术报告</span>
+          </a>
           <a class="meta-pill bug-link" href="https://github.com/WUMIKE233/wumike-smart-home-iot/issues/new" target="_blank" rel="noopener noreferrer">
             <i class="fas fa-bug"></i>
             <span>BUG 反馈</span>
@@ -172,16 +303,185 @@
         </div>
       </section>
 
-      <section class="panel span-8">
+      <section id="room-preview-section" class="panel span-12 room-preview-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Room Digital Twin</p>
+            <h2>房间预览</h2>
+          </div>
+          <span id="room-preview-note" class="chart-note">灯光、风扇与加湿器跟随设备实际状态变化</span>
+        </div>
+
+        <div id="room-preview" class="room-preview" aria-label="智能家居房间预览">
+          <div class="room-status-strip" aria-hidden="true">
+            <span><i class="fas fa-lightbulb"></i> <b id="room-lamp-state">off</b></span>
+            <span><i class="fas fa-fan"></i> <b id="room-fan-state">off</b></span>
+            <span><i class="fas fa-cloud"></i> <b id="room-humidifier-state">off</b></span>
+          </div>
+
+          <div class="room-stage">
+            <div class="room-scene">
+              <div class="room-shell">
+                <svg class="room-geometry" viewBox="0 0 860 430" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="roomFloorGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="rgba(255, 253, 248, 0.95)" />
+                      <stop offset="55%" stop-color="rgba(241, 232, 220, 0.9)" />
+                      <stop offset="100%" stop-color="rgba(218, 199, 174, 0.82)" />
+                    </linearGradient>
+                    <linearGradient id="roomBackWallGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="rgba(255, 253, 248, 0.9)" />
+                      <stop offset="62%" stop-color="rgba(247, 243, 234, 0.86)" />
+                      <stop offset="100%" stop-color="rgba(229, 216, 200, 0.82)" />
+                    </linearGradient>
+                    <linearGradient id="roomRightWallGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="rgba(241, 232, 220, 0.82)" />
+                      <stop offset="100%" stop-color="rgba(218, 199, 174, 0.72)" />
+                    </linearGradient>
+                    <pattern id="roomGridPattern" width="58" height="58" patternUnits="userSpaceOnUse">
+                      <path d="M 58 0 L 0 0 0 58" fill="none" stroke="rgba(92, 70, 54, 0.1)" stroke-width="1" />
+                    </pattern>
+                  </defs>
+                  <polygon class="room-floor" points="150,315 650,315 780,395 70,395"></polygon>
+                  <polygon class="room-floor-grid" points="150,315 650,315 780,395 70,395"></polygon>
+                  <polygon class="room-back-wall" points="150,78 650,78 650,315 150,315"></polygon>
+                  <polygon class="room-back-wall-grid" points="150,78 650,78 650,315 150,315"></polygon>
+                  <polygon class="room-right-wall" points="650,78 780,105 780,360 650,315"></polygon>
+                  <polygon class="room-right-wall-grid" points="650,78 780,105 780,360 650,315"></polygon>
+                  <polyline class="room-corner-line" points="150,315 650,315 780,360"></polyline>
+                </svg>
+
+                <div class="room-floor-effects" aria-hidden="true">
+                  <div class="floor-rug"></div>
+                  <div class="floor-reflection floor-reflection-lamp"></div>
+                  <div class="floor-reflection floor-reflection-fan"></div>
+                  <div class="floor-reflection floor-reflection-humidifier"></div>
+                </div>
+
+                <div class="window-view">
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="ceiling-lamp">
+                  <div class="lamp-cord"></div>
+                  <div class="lamp-shade"></div>
+                  <div class="lamp-glow"></div>
+                  <span class="room-device-label">主灯照明</span>
+                </div>
+
+                <div class="wall-fan">
+                  <div class="fan-neck"></div>
+                  <div class="fan-body">
+                    <div class="fan-guard"></div>
+                    <div class="fan-blades">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                    <div class="fan-hub"></div>
+                  </div>
+                  <div class="fan-air fan-air-one"></div>
+                  <div class="fan-air fan-air-two"></div>
+                  <span class="room-device-label">循环风扇</span>
+                </div>
+
+                <div class="room-bed">
+                  <div class="bed-headboard"></div>
+                  <div class="bed-mattress">
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="bed-base"></div>
+                </div>
+
+                <div class="room-console">
+                  <div class="console-screen">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="console-base"></div>
+                </div>
+
+                <div class="humidifier-unit">
+                  <div class="humidifier-mist">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="humidifier-body">
+                    <div class="humidifier-water"></div>
+                    <div class="humidifier-light"></div>
+                  </div>
+                  <span class="room-device-label">智能加湿器</span>
+                </div>
+
+                <div class="room-sensor-pillar">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="room-light-wash"></div>
+                <div class="room-ambient-shadow"></div>
+              </div>
+            </div>
+          </div>
+
+          <p id="room-pending-note" class="room-pending-note">设备处于待机状态</p>
+        </div>
+      </section>
+
+      <section id="history-trends-panel" class="panel span-8 telemetry-trends-panel">
         <div class="panel-head">
           <div>
             <p class="panel-label">Historical Trends</p>
             <h2>历史趋势图</h2>
           </div>
-          <span class="chart-note">最近 50 条记录，按传感器分线展示</span>
+          <span class="chart-note">最近 10 分钟滚动窗口，四项指标独立展示</span>
         </div>
-        <div class="chart-wrap">
-          <canvas id="history-chart"></canvas>
+        <div class="trend-grid">
+          <article class="trend-card temperature">
+            <div class="trend-card-head">
+              <span>温度</span>
+              <b>°C</b>
+            </div>
+            <div class="chart-wrap trend-chart-wrap">
+              <canvas id="history-chart-temperature"></canvas>
+            </div>
+          </article>
+
+          <article class="trend-card humidity">
+            <div class="trend-card-head">
+              <span>湿度</span>
+              <b>%</b>
+            </div>
+            <div class="chart-wrap trend-chart-wrap">
+              <canvas id="history-chart-humidity"></canvas>
+            </div>
+          </article>
+
+          <article class="trend-card light">
+            <div class="trend-card-head">
+              <span>光照</span>
+              <b>lux</b>
+            </div>
+            <div class="chart-wrap trend-chart-wrap">
+              <canvas id="history-chart-light"></canvas>
+            </div>
+          </article>
+
+          <article class="trend-card air-quality">
+            <div class="trend-card-head">
+              <span>空气质量</span>
+              <b>AQI</b>
+            </div>
+            <div class="chart-wrap trend-chart-wrap">
+              <canvas id="history-chart-air_quality"></canvas>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -294,6 +594,36 @@
         </div>
       </section>
 
+      <section id="mqtt-demo-section" class="panel span-12 demo-video-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Live Demo Video</p>
+            <h2>MQTT 实时数据演示</h2>
+          </div>
+          <span class="chart-note">42 秒录屏：左侧项目页实时更新，右侧终端持续发布 MQTT 数据</span>
+        </div>
+        <div class="demo-video-layout">
+          <div class="demo-video-frame">
+            <video controls preload="metadata" poster="assets/mqtt-demo-poster.jpg" playsinline>
+              <source src="assets/mqtt-demo.mp4" type="video/mp4">
+              当前浏览器不支持视频播放，请下载 assets/mqtt-demo.mp4 查看演示。
+            </video>
+          </div>
+          <div class="demo-video-copy">
+            <h3>演示内容</h3>
+            <ul>
+              <li>终端持续向 `iot/WUMIKE/homehub/{sensor_type}` 发布温度、湿度、光照和空气质量数据。</li>
+              <li>项目页面保持 MQTT 实时模式，趋势图和最新数据随发布内容滚动刷新。</li>
+              <li>设备控制命令进入队列后，由本地桥接程序轮询并回执 executed 状态。</li>
+            </ul>
+            <a class="report-action inline-action" href="#technical-report">
+              <i class="fas fa-file-lines"></i>
+              <span>查看技术报告</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section class="panel span-12 info-panel">
         <div class="panel-head">
           <div>
@@ -329,11 +659,330 @@
         </div>
       </section>
     </main>
+
+    <section id="technical-report" class="report-page">
+      <div class="report-toolbar">
+        <a class="report-action" href="#">
+          <i class="fas fa-gauge-high"></i>
+          <span>返回仪表盘</span>
+        </a>
+        <button class="report-action" type="button" onclick="window.print()">
+          <i class="fas fa-print"></i>
+          <span>打印报告</span>
+        </button>
+      </div>
+
+      <article class="report-document">
+        <header class="report-cover">
+          <p class="panel-label">Course Design Report</p>
+          <h2>WUMIKE 智能家居环境与联动控制平台</h2>
+          <p>
+            本报告页用于课程设计过程性考核与最终打印归档，记录项目目标、硬件接入方案、
+            传感器原理、软件架构、核心接口、测试过程与后续优化计划。
+          </p>
+          <div class="report-tags">
+            <span>HTML, CSS, JavaScript</span>
+            <span>Chart.js</span>
+            <span>FastAPI, APIRouter</span>
+            <span>SQLite</span>
+            <span>MQTT, WebSocket</span>
+            <span>HTTP Polling</span>
+          </div>
+        </header>
+
+        <section class="report-section">
+          <h3>1. 项目基础信息</h3>
+          <div class="report-grid two">
+            <div>
+              <h4>项目背景</h4>
+              <p>
+                居家环境质量直接影响舒适度和安全性。传统智能家居系统往往只展示单个设备状态，
+                缺少对温度、湿度、光照、空气质量等多源数据的统一监测，也缺少“页面下发命令、
+                设备执行、后端记录回执”的完整闭环。本项目围绕智能家居场景，构建一个可展示、
+                可交互、可扩展的 IoT 平台页面。
+              </p>
+            </div>
+            <div>
+              <h4>核心目标</h4>
+              <ul>
+                <li>实时展示 temperature, humidity, light, air_quality 四类环境数据。</li>
+                <li>通过 Chart.js 绘制最近 10 分钟滚动趋势，避免旧数据拉长时间轴。</li>
+                <li>提供 lamp, fan, humidifier 三类设备控制入口。</li>
+                <li>实现后端命令队列、设备轮询和 ack 回执记录。</li>
+                <li>在没有硬件时提供手动演示模式，便于课堂展示与调试。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3>2. 系统总体架构</h3>
+          <div class="architecture-flow">
+            <div>传感器节点<br><small>ESP32 / HomeHub</small></div>
+            <i class="fas fa-arrow-right"></i>
+            <div>MQTT Broker<br><small>iot/WUMIKE/homehub/...</small></div>
+            <i class="fas fa-arrow-right"></i>
+            <div>平台入库<br><small>mqtt_log / SQLite</small></div>
+            <i class="fas fa-arrow-right"></i>
+            <div>前端看板<br><small>API + WebSocket</small></div>
+          </div>
+          <p>
+            前端默认进入 MQTT 实时模式，通过 `/latest`、`/history`、`/controls/status`
+            等 HTTP 接口获取初始状态，并通过 `/ws/mqtt/WUMIKE` 接收平台推送的新遥测数据。
+            控制链路采用 HTTP 轮询：页面创建命令，设备端定时请求 pending 命令，执行后调用 ack
+            接口回传结果，从而避免前端把未确认动作误显示为成功。
+          </p>
+        </section>
+
+        <section class="report-section">
+          <h3>3. 硬件接入方案</h3>
+          <p class="report-note">
+            当前页面和后端已完成标准数据契约。下表为推荐硬件方案；如果最终实物使用其他型号，
+            只需保持 MQTT topic 与 payload 格式一致。
+          </p>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>模块</th>
+                <th>推荐型号</th>
+                <th>用途</th>
+                <th>接入说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>主控</td>
+                <td>ESP32 DevKit / 树莓派</td>
+                <td>采集传感器数据并发布 MQTT</td>
+                <td>连接 Wi-Fi 后发布到 `iot/WUMIKE/homehub/{sensor_type}`</td>
+              </tr>
+              <tr>
+                <td>温湿度</td>
+                <td>DHT22 / SHT30</td>
+                <td>测量室内温度和相对湿度</td>
+                <td>GPIO 数字信号或 I2C，根据实际模块接线</td>
+              </tr>
+              <tr>
+                <td>光照</td>
+                <td>BH1750 / 光敏电阻</td>
+                <td>采集环境光照强度</td>
+                <td>BH1750 走 I2C；光敏电阻可接 ADC 分压读取</td>
+              </tr>
+              <tr>
+                <td>空气质量</td>
+                <td>MQ-135 / TVOC 模块</td>
+                <td>估算空气质量或挥发性气体浓度</td>
+                <td>模拟量接 ADC，或使用模块自带数字输出</td>
+              </tr>
+              <tr>
+                <td>执行器</td>
+                <td>LED / 继电器 / 小风扇 / 加湿器模块</td>
+                <td>模拟灯光、风扇、加湿器控制</td>
+                <td>设备端轮询 `/controls/pending` 后执行并 ack</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="evidence-grid">
+            <div class="evidence-card">
+              <i class="fas fa-image"></i>
+              <strong>接线图占位</strong>
+              <span>后续放入 ESP32 与传感器接线图</span>
+            </div>
+            <div class="evidence-card">
+              <i class="fas fa-camera"></i>
+              <strong>实物照片占位</strong>
+              <span>后续放入传感器模块和设备执行器照片</span>
+            </div>
+            <div class="evidence-card">
+              <i class="fas fa-video"></i>
+              <strong>MQTT 演示视频</strong>
+              <span><a href="#mqtt-demo-section">查看 42 秒实时数据录屏</a></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3>4. 传感器原理说明</h3>
+          <div class="report-grid two">
+            <div>
+              <h4>温湿度传感器</h4>
+              <p>
+                温度测量通常依赖热敏电阻或半导体温度元件。温度变化会导致材料电阻或 PN 结电压发生
+                可测变化，主控将该变化转换为温度值。湿度测量常见原理是电容式湿度检测：吸湿材料吸收
+                水汽后介电常数变化，引起电容变化，模块再换算为相对湿度。
+              </p>
+            </div>
+            <div>
+              <h4>光照传感器</h4>
+              <p>
+                光敏电阻的阻值会随光照增强而降低，主控可通过 ADC 读取分压变化。BH1750 等数字光照模块
+                则利用光电二极管把光信号转换为电信号，再由内部 ADC 和算法输出 lux 数值，适合直接用于
+                光照趋势展示。
+              </p>
+            </div>
+            <div>
+              <h4>空气质量传感器</h4>
+              <p>
+                MQ 系列气体传感器通常使用金属氧化物半导体材料。目标气体吸附在敏感层表面后会改变材料
+                电导率，电阻变化再被转换成模拟电压。实际项目中可先映射为 AQI 近似值，用于判断通风建议。
+              </p>
+            </div>
+            <div>
+              <h4>执行器控制原理</h4>
+              <p>
+                灯、风扇、加湿器等设备可由 GPIO、继电器或 MOS 管驱动。为了保证控制可信，本项目不在前端
+                直接假定执行成功，而是等待设备通过 ack 接口回传 `executed` 或 `failed`，再更新实际状态。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3>5. 软件设计与核心接口</h3>
+          <div class="report-grid two">
+            <div>
+              <h4>前端设计</h4>
+              <ul>
+                <li>单页仪表盘展示实时卡片、历史趋势、设备控制和最近指令。</li>
+                <li>支持 MQTT 实时模式与演示模式手动切换，避免无真实数据时误判为已接入。</li>
+                <li>趋势图使用滚动时间窗口，并对长时间断点做空值处理，避免出现跨小时斜线。</li>
+                <li>加入 Codex 桌宠、BGM 开关和 BUG 反馈入口，增强展示体验。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>后端设计</h4>
+              <ul>
+                <li>`APIRouter(prefix="/WUMIKE")` 兼容平台子应用加载规则。</li>
+                <li>`mqtt_log` 保存平台 MQTT 入库数据。</li>
+                <li>`control_commands` 保存设备控制命令、状态和回执时间。</li>
+                <li>`device_state` 保存期望状态、实际状态、最后心跳和最近命令。</li>
+              </ul>
+            </div>
+          </div>
+          <pre class="code-block"><code>POST /api/student/WUMIKE/controls/command
+{
+  "device_id": "lamp",
+  "target_state": "on"
+}
+
+GET /api/student/WUMIKE/controls/pending?device_id=lamp
+
+POST /api/student/WUMIKE/controls/ack
+{
+  "command_id": 1,
+  "status": "executed",
+  "actual_state": "on"
+}</code></pre>
+        </section>
+
+        <section class="report-section">
+          <h3>6. MQTT 数据约定</h3>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>字段</th>
+                <th>约定</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Topic</td>
+                <td>`iot/WUMIKE/homehub/{sensor_type}`</td>
+                <td>平台只接收 `iot/WUMIKE/` 前缀下的数据</td>
+              </tr>
+              <tr>
+                <td>Payload</td>
+                <td>`{"value": 26.5, "unit": "°C"}`</td>
+                <td>JSON 格式，后端按 sensor_type 入库</td>
+              </tr>
+              <tr>
+                <td>传感器类型</td>
+                <td>temperature, humidity, light, air_quality</td>
+                <td>前端固定四条曲线和四张卡片</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="report-section">
+          <h3>7. 测试记录</h3>
+          <div class="test-list">
+            <div><strong>结构检查</strong><span>打包只保留 index.html, README.md, WUMIKE.py, assets/。</span></div>
+            <div><strong>前端检查</strong><span>MQTT 实时模式无数据时保持等待；演示模式由用户手动开启。</span></div>
+            <div><strong>趋势图检查</strong><span>横轴只显示最近 10 分钟，超过 60 秒的采样断点不再连成长斜线。</span></div>
+            <div><strong>控制检查</strong><span>命令创建后进入 pending，设备 ack 后变为 executed 或 failed。</span></div>
+            <div><strong>桌宠检查</strong><span>精灵图按 8 × 9 网格切帧，避免动画错位和空帧闪烁。</span></div>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3>8. 开发过程记录</h3>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>阶段</th>
+                <th>完成内容</th>
+                <th>问题与解决</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>需求确定</td>
+                <td>确定智能家居环境监测与联动控制主题</td>
+                <td>将项目拆为实时数据、历史趋势、设备控制、报告展示四部分</td>
+              </tr>
+              <tr>
+                <td>前端实现</td>
+                <td>完成暗色科技风仪表盘、Chart.js 趋势图和设备卡片</td>
+                <td>通过滚动窗口和增量更新解决趋势图闪烁与时间轴异常</td>
+              </tr>
+              <tr>
+                <td>后端实现</td>
+                <td>完成 APIRouter、SQLite、控制命令与设备回执接口</td>
+                <td>保留 mqtt_log 兼容平台入库，同时新增控制相关数据表</td>
+              </tr>
+              <tr>
+                <td>展示优化</td>
+                <td>加入手动演示模式、背景粒子、BGM、Codex 桌宠和 BUG 反馈链接</td>
+                <td>修复桌宠精灵图切帧错误，避免动画帧显示异常</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="report-section">
+          <h3>9. 当前成果与后续计划</h3>
+          <div class="report-grid two">
+            <div>
+              <h4>已完成成果</h4>
+              <ul>
+                <li>可访问的项目展示页与技术报告页。</li>
+                <li>真实 MQTT / API 数据优先的实时监控链路。</li>
+                <li>HTTP 命令队列式设备控制链路。</li>
+                <li>稳定的本地演示模式与设备联动模拟。</li>
+                <li>可打包部署的 `index.html + assets/ + WUMIKE.py + README.md` 结构。</li>
+              </ul>
+            </div>
+            <div>
+              <h4>后续计划</h4>
+              <ul>
+                <li>补充实物接线图、传感器照片和演示视频。</li>
+                <li>根据实际硬件型号修订硬件清单和传感器原理。</li>
+                <li>制作传感器外壳或 3D 打印模块，提高项目完整度。</li>
+                <li>增加异常报警策略，例如空气质量过差自动建议开风扇。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </article>
+    </section>
   </div>
 
   <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
-  <audio id="bgm-audio" src="assets/bgm-night.mp3" preload="auto" loop></audio>
+  <audio id="bgm-audio" data-optional="true" data-bgm-src="assets/bgm-night.mp3" preload="none" loop></audio>
 
-  <script src="assets/app.js?v=20260603-open"></script>
+  <script src="assets/app.js?v=20260611-alpha-logo-particles"></script>
+  <script src="assets/pet.js?v=20260610-petfix"></script>
 </body>
 </html>
