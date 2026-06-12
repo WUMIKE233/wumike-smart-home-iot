@@ -422,15 +422,25 @@ async function bindBgmControls() {
   if (!button || !audio) {
     return;
   }
-  const hasAudioSource = await resolveOptionalBgmSource(audio);
-  if (!hasAudioSource) {
+
+  if (!audio.getAttribute("src")) {
     uiState.bgmEnabled = false;
     updateBgmButton();
-    button.addEventListener("click", () => {
-      showToast("开源版未内置 BGM 音频，可自行放置 assets/bgm-night.mp3 后启用", "info");
+    button.addEventListener("click", async () => {
+      const hasAudioSource = await resolveOptionalBgmSource(audio);
+      if (!hasAudioSource) {
+        showToast("开源版未内置 BGM 音频，可自行放置 assets/bgm-night.mp3 后启用", "info");
+        return;
+      }
+      uiState.bgmEnabled = true;
+      saveBgmPreference(true);
+      updateBgmButton();
+      playBgm();
+      showToast("BGM 已开启", "info");
     });
     return;
   }
+
   uiState.bgmEnabled = loadBgmPreference();
   updateBgmButton();
 
